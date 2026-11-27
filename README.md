@@ -1,5 +1,9 @@
 # The Harvest Effect
 
+[![Java OOP & Integration Suite CI](https://github.com/sebiny12p/TheHarvestEffect/actions/workflows/ci.yml/badge.svg)](https://github.com/sebiny12p/TheHarvestEffect/actions/workflows/ci.yml)
+![Java](https://img.shields.io/badge/Java-JDK_8%2B-ED8B00?logo=openjdk&logoColor=white)
+![Tests](https://img.shields.io/badge/Integration_Checks-613_Passing-10b981)
+
 A turn-based cosmic farming mini-game in Java. Command the Reapers, cultivate organic civilizations across the galaxy, and harvest their evolution for Biomass and Element Zero (Eezo).
 
 The project offers both a Java Swing GUI and a complete terminal mode, so it can be played with or without a graphical desktop.

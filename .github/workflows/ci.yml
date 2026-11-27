@@ -1,0 +1,27 @@
+name: Java OOP & Integration Suite CI
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+  workflow_dispatch:
+
+jobs:
+  java-integration-tests:
+    name: Build & Run 613-Check Integration Suite (JDK 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Compile & Execute HarvestEffectTestSuite
+        run: |
+          chmod +x build.sh test.sh
+          ./build.sh
+          ./test.sh
