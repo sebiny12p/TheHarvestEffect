@@ -142,13 +142,25 @@ public class SaveManager {
         }
     }
 
+    private static File resolveSaveFile(String filename) {
+        String customDir = System.getProperty("harvest.savedir");
+        if (customDir != null && !customDir.trim().isEmpty()) {
+            File dir = new File(customDir.trim());
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            return new File(dir, filename);
+        }
+        return new File(filename);
+    }
+
     public static File getSlotFile(int slot) {
-        if (slot <= 0) return new File(DEFAULT_SAVE_FILE);
-        return new File(SAVE_SLOT_PREFIX + slot + ".dat");
+        if (slot <= 0) return resolveSaveFile(DEFAULT_SAVE_FILE);
+        return resolveSaveFile(SAVE_SLOT_PREFIX + slot + ".dat");
     }
 
     public static boolean hasSaveFile() {
-        if (new File(DEFAULT_SAVE_FILE).exists()) return true;
+        if (resolveSaveFile(DEFAULT_SAVE_FILE).exists()) return true;
         for (int i = 1; i <= MAX_SLOTS; i++) {
             if (getSlotFile(i).exists()) return true;
         }
@@ -159,7 +171,7 @@ public class SaveManager {
         File bestFile = null;
         long bestTime = -1;
 
-        File def = new File(DEFAULT_SAVE_FILE);
+        File def = resolveSaveFile(DEFAULT_SAVE_FILE);
         if (def.exists()) {
             bestFile = def;
             bestTime = def.lastModified();
@@ -343,7 +355,7 @@ public class SaveManager {
 
     public static void autoSave(ReaperEngine engine) {
         try {
-            saveGame(engine, new File(DEFAULT_SAVE_FILE));
+            saveGame(engine, resolveSaveFile(DEFAULT_SAVE_FILE));
         } catch (Exception ignored) {}
     }
 

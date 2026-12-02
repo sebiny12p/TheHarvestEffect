@@ -108,9 +108,18 @@ public class HarvestGUI extends JFrame {
         registerKeyboardShortcuts();
         SoundEffects.startAmbience();
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1280, 920);
-        setLocationRelativeTo(null);
+        if (Boolean.getBoolean("harvest.web")) {
+            setUndecorated(true);
+            setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+            Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+            int w = (screen != null && screen.width > 320) ? screen.width : 1280;
+            int h = (screen != null && screen.height > 240) ? screen.height : 840;
+            setBounds(0, 0, w, h);
+        } else {
+            setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            setSize(1280, 920);
+            setLocationRelativeTo(null);
+        }
     }
 
     private void initLookAndFeel() {
@@ -157,6 +166,12 @@ public class HarvestGUI extends JFrame {
 
             @Override
             public void onExitGame() {
+                if (Boolean.getBoolean("harvest.web")) {
+                    JOptionPane.showMessageDialog(HarvestGUI.this,
+                            "Use the '\u2190 Portfolio' button in the top bar (or close this browser tab) to exit.",
+                            "Browser Session", JOptionPane.INFORMATION_MESSAGE);
+                    return;
+                }
                 System.exit(0);
             }
         });
