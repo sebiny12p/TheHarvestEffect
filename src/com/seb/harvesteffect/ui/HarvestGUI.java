@@ -104,6 +104,9 @@ public class HarvestGUI extends JFrame {
         this.missionManager = engine.getMissionManager();
 
         initLookAndFeel();
+        Color darkBg = new Color(4, 6, 17);
+        setBackground(darkBg);
+        getContentPane().setBackground(darkBg);
         buildCardContainer();
         registerKeyboardShortcuts();
         SoundEffects.startAmbience();
